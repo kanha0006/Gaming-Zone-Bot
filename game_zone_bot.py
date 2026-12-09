@@ -388,7 +388,7 @@ async def send_quiz_round(chat_id, context, key):
     session["used_questions"].append(idx)
     question, options, answer = pool[idx]
     session["round"] += 1
-    session["question"] = {"text": question, "options": options, "answer": answer, "first_correct": None, "answered": set()}
+    session["question"] = {"text": question, "options": options, "answer": answer, "first_correct": None, "answered": {}
     session["status"] = "playing"
     rows = []
     for i, option in enumerate(options):
