@@ -389,14 +389,16 @@ async def send_quiz_round(chat_id, context, key):
     question, options, answer = pool[idx]
     session["round"] += 1
 session["question"] = {
-    "text": question,
-    "options": options,
-    "answer": answer,
-    "first_correct": None,
-    "answered": {}
-}
-session["status"] = "playing"
+        "text": question,
+        "options": options,
+        "answer": answer,
+        "first_correct": None,
+        "answered": {}
+    }
+    session["status"] = "playing"
     rows = []
+    for i, option in enumerate(options):
+        rows.append([InlineKeyboardButton(
     for i, option in enumerate(options):
         rows.append([InlineKeyboardButton(option, callback_data=f"ans:{i}")])
     title = f"Round {session['round']}/{QUIZ_QUESTIONS_PER_MATCH}"
