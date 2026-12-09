@@ -395,7 +395,7 @@ session["question"] = {
     "first_correct": None,
     "answered": {}
 }
-    session["status"] = "playing"
+session["status"] = "playing"
     rows = []
     for i, option in enumerate(options):
         rows.append([InlineKeyboardButton(option, callback_data=f"ans:{i}")])
